@@ -1,0 +1,75 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw event data from Kafka streaming ingestion via Spark
+    database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+    schema: raw
+    tables:
+      - name: raw_user_events
+        description: Raw user activity events (page views, add to cart, etc.)
+        columns:
+          - name: event_id
+            description: Unique identifier for the event
+          - name: user_id
+            description: Identifier for the user
+          - name: event_type
+            description: Type of user event (view, add_to_cart, purchase)
+          - name: product_id
+            description: Product involved in the event
+          - name: event_timestamp
+            description: When the event occurred
+          - name: session_id
+            description: User session identifier
+          - name: ingested_at
+            description: When the event was ingested into the warehouse
+
+      - name: raw_order_events
+        description: Raw order transaction events
+        columns:
+          - name: order_id
+            description: Unique identifier for the order
+          - name: user_id
+            description: User who placed the order
+          - name: total_amount
+            description: Total order amount
+          - name: status
+            description: Order status (pending, confirmed, cancelled)
+          - name: order_timestamp
+            description: When the order was placed
+          - name: ingested_at
+            description: When the event was ingested into the warehouse
+
+      - name: raw_payment_events
+        description: Raw payment transaction events
+        columns:
+          - name: payment_id
+            description: Unique identifier for the payment
+          - name: order_id
+            description: Associated order identifier
+          - name: amount
+            description: Payment amount
+          - name: status
+            description: Payment status (success, failed, pending)
+          - name: payment_method
+            description: Payment method used
+          - name: payment_timestamp
+            description: When the payment was processed
+          - name: ingested_at
+            description: When the event was ingested into the warehouse
+
+      - name: raw_refund_events
+        description: Raw refund transaction events
+        columns:
+          - name: refund_id
+            description: Unique identifier for the refund
+          - name: order_id
+            description: Associated order identifier
+          - name: amount
+            description: Refund amount
+          - name: reason
+            description: Reason for refund
+          - name: refund_timestamp
+            description: When the refund was processed
+          - name: ingested_at
+            description: When the event was ingested into the warehouse

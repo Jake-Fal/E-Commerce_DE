@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: daily_revenue
+    description: Daily revenue metrics and aggregations
+    columns:
+      - name: revenue_date
+        description: Revenue date
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: order_count
+        description: Number of orders placed
+      - name: gross_revenue
+        description: Total revenue before refunds
+      - name: net_revenue
+        description: Total revenue after refunds
+      - name: total_refunds
+        description: Total refund amount
+      - name: avg_order_value
+        description: Average order value
+      - name: refund_rate
+        description: Percentage of orders with refunds
+
+  - name: conversion_metrics
+    description: Daily conversion funnel metrics
+    columns:
+      - name: metric_date
+        description: Metric date
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: users_with_views
+        description: Users who viewed products
+      - name: users_with_cart_adds
+        description: Users who added to cart
+      - name: users_with_purchases
+        description: Users who made purchases
+      - name: user_view_to_cart_rate
+        description: User-level view to cart conversion rate
+      - name: user_cart_to_purchase_rate
+        description: User-level cart to purchase conversion rate
+      - name: user_view_to_purchase_rate
+        description: User-level view to purchase conversion rate
+
+  - name: top_products
+    description: Product performance metrics and rankings
+    columns:
+      - name: product_id
+        description: Product identifier
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: total_revenue
+        description: Total revenue generated
+      - name: total_purchases
+        description: Total number of purchases
+      - name: revenue_rank
+        description: Product rank by revenue
+      - name: purchase_rank
+        description: Product rank by purchases
+      - name: view_to_purchase_rate
+        description: Conversion rate from view to purchase
+      - name: revenue_category
+        description: Revenue performance category
+        tests:
+          - accepted_values:
+              values: ['Top 10%', 'Top 25%', 'Top 50%', 'Bottom 50%']
+      - name: conversion_category
+        description: Conversion performance category
+        tests:
+          - accepted_values:
+              values: ['Top 10%', 'Top 25%', 'Top 50%', 'Bottom 50%']

@@ -1,0 +1,51 @@
+name: 'ecommerce_analytics'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'ecommerce_analytics'
+
+# These configurations specify where dbt should look for different types of files.
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+models:
+  ecommerce_analytics:
+    # Apply to all models
+    +materialized: table
+    +schema: analytics
+
+    # Staging models - views for fast refresh during development
+    staging:
+      +materialized: view
+      +schema: staging
+
+    # Core dimension and fact tables
+    marts:
+      core:
+        +materialized: table
+        +schema: core
+      # Metrics aggregations
+      metrics:
+        +materialized: table
+        +schema: metrics
+
+# Seeds configuration
+seeds:
+  ecommerce_analytics:
+    +schema: seeds
+
+# Tests configuration
+tests:
+  ecommerce_analytics:
+    +store_failures: true
+    +schema: test_results

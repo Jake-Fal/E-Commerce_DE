@@ -1,0 +1,11 @@
+# Kafka client
+confluent-kafka==2.3.0
+
+# Data validation
+pydantic>=2.5.0
+
+# Fake data generation
+Faker==22.0.0
+
+# Environment variables
+python-dotenv==1.0.0

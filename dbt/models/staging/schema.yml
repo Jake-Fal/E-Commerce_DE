@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: stg_user_events
+    description: Cleaned and standardized user activity events
+    columns:
+      - name: event_id
+        description: Unique identifier for the event
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: User who performed the event
+        tests:
+          - not_null
+      - name: product_id
+        description: Product involved in the event
+      - name: session_id
+        description: User session identifier
+      - name: event_type
+        description: Type of event (view, add_to_cart, purchase)
+        tests:
+          - accepted_values:
+              values: ['view', 'add_to_cart', 'purchase']
+      - name: event_timestamp
+        description: When the event occurred
+        tests:
+          - not_null
+      - name: event_date
+        description: Date of the event
+
+  - name: stg_orders
+    description: Cleaned and standardized order events
+    columns:
+      - name: order_id
+        description: Unique identifier for the order
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: User who placed the order
+        tests:
+          - not_null
+      - name: total_amount
+        description: Total order amount
+        tests:
+          - not_null
+      - name: status
+        description: Order status
+        tests:
+          - accepted_values:
+              values: ['pending', 'confirmed', 'cancelled']
+      - name: order_timestamp
+        description: When the order was placed
+        tests:
+          - not_null
+      - name: order_date
+        description: Date of the order
+
+  - name: stg_payments
+    description: Cleaned and standardized payment events
+    columns:
+      - name: payment_id
+        description: Unique identifier for the payment
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Associated order
+        tests:
+          - not_null
+      - name: amount
+        description: Payment amount
+        tests:
+          - not_null
+      - name: status
+        description: Payment status
+        tests:
+          - accepted_values:
+              values: ['success', 'failed', 'pending']
+      - name: payment_method
+        description: Payment method used
+      - name: payment_timestamp
+        description: When the payment was processed
+        tests:
+          - not_null
+      - name: payment_date
+        description: Date of the payment
+      - name: is_successful
+        description: Boolean flag for successful payment
+
+  - name: stg_refunds
+    description: Cleaned and standardized refund events
+    columns:
+      - name: refund_id
+        description: Unique identifier for the refund
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Associated order
+        tests:
+          - not_null
+      - name: amount
+        description: Refund amount
+        tests:
+          - not_null
+      - name: reason
+        description: Reason for refund
+      - name: refund_timestamp
+        description: When the refund was processed
+        tests:
+          - not_null
+      - name: refund_date
+        description: Date of the refund
